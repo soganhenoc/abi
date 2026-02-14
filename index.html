@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Ma Valentine 💖</title>
+<style>
+  body{
+    margin:0; min-height:100vh; display:flex; justify-content:center; align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family: 'Segoe UI', sans-serif;
+    
+  }
+  body.pulse {
+  animation: pulseBg 1.2s infinite alternate;
+}
+
+@keyframes pulseBg {
+  from {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  }
+  to {
+    background: linear-gradient(135deg, #fad0c4, #ffdde1);
+  }
+}
+
+  .card{
+    background:#fff; padding:28px; border-radius:22px; text-align:center;
+    max-width:340px; box-shadow:0 15px 30px rgba(0,0,0,.25);
+    animation:fadeIn 1.5s;
+  }
+  h1{ color:#ff4b5c; margin-bottom:10px; }
+  p{ color:#555; line-height:1.55; }
+  .photo{
+    display:none; width:220px; margin:15px auto; border-radius:18px;
+    box-shadow:0 0 18px rgba(255,105,180,.6);
+  }
+  button{
+    margin-top:15px; padding:12px 28px; border:none; border-radius:30px;
+    font-size:18px; cursor:pointer; color:#fff; background:#ff4b5c;
+    transition:transform .2s;
+  }
+  button:hover{ transform:scale(1.08); }
+  #response{ margin-top:15px; font-weight:600; }
+  .heart{
+    position:fixed; top:-10px; font-size:20px; animation:fall linear infinite;
+  }
+  @keyframes fall{ to{ transform:translateY(100vh); } }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+</style>
+<audio id="music" loop>
+  <source src="eli.mp3" type="audio/mpeg">
+</audio>
+
+
+</head>
+<body>
+
+<div class="card">
+  <h1>ABIGAIL💖</h1>
+
+  <!-- 1️⃣ Petit texte / histoire -->
+  <p>
+    Ma sœur adorée,
+
+Ma cousine préféré,
+
+Aujourd’hui c’est la Saint-Valentin… alors dis-moi, combien de messages tu as déjà reçus ? 😏😂
+J’espère quand même que le mien sera dans le top 1, sinon je boude un peu hein…
+
+Blague à part, je voulais te dire que je suis vraiment reconnaissant(e) de t’avoir dans ma vie. Une cousine comme toi, c’est un vrai cadeau : toujours là pour rire, pour parler, pour soutenir.
+
+Je te souhaite un amour sincère, respectueux et à la hauteur de la belle personne que tu es. Et peu importe ce que la vie te réserve, n’oublie jamais que tu as quelqu’un qui tient énormément à toi.
+
+Bonne Saint-Valentin ❤️
+Je t’aime fort,couse.><br> <strong>clique ici si tu verras quelque chose.
+</strong> 
+  <!-- 2️⃣ Bouton Je t'aime -->
+   
+  <button onclick="jeTaime()">Je t’aime ❤️</button>
+
+  <!-- 3️⃣ Message + Photo -->
+  <div id="response"></div>
+  <img src="abi.jpg" alt="Manuella" class="photo" id="photo">
+
+  <!-- 4️⃣ Valentine officielle -->
+  <p id="valentine" style="display:none;">
+  
+  </p>
+
+  
+
+<button onclick="document.getElementById('music').play()">
+  ▶️ Lance la musique
+</button>
+<button id="btnLove" onclick="explosion()" style="display:none;">
+  Je t’aime aussi 💖
+</button>
+
+
+
+
+</p>
+<p id="typewriter" style="font-size:18px; font-weight:600; margin-top:12px;"></p>
+
+
+</div>
+
+<script>
+function jeTaime(){
+  const music = document.getElementById("music");
+  music.volume = 0;
+  music.play();
+  ecrirePrenom();
+
+
+  // montée progressive du volume
+  let vol = 0;
+  let fade = setInterval(() => {
+    if (vol < 0.8) {
+      vol += 0.05;
+      music.volume = vol;
+    } else {
+      clearInterval(fade);
+    }
+  }, 300);
+
+  document.getElementById("response").innerHTML =
+    "ça c'est ma sœur" ;
+
+  document.getElementById("photo").style.display = "block";
+  document.getElementById("valentine").style.display = "block";
+  document.getElementById("btnOui").style.display = "inline-block";
+  document.getElementById("btnLove").style.display = "inline-block";
+
+
+  document.body.classList.add("pulse"); // fond animé 💓
+  pluieDeCoeursSync(); // cœurs synchronisés 🌧️💖
+  if (navigator.vibrate) {
+  navigator.vibrate([200, 100, 200, 100, 400]);
+}
+}
+function pluieDeCoeursSync(){
+  let interval = setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 15 + 15) + "px";
+    heart.style.animationDuration = "3s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 3000);
+  }, 300);
+
+  setTimeout(() => clearInterval(interval), 8000);
+}
+</script>
+
+<script>
+function valentineOui(){
+  document.getElementById("finalMessage").style.display = "block";
+  pluieDeCoeurs();
+  pluieDeCoeurs(); // double dose de cœurs 💖💖
+}
+</script>
+<script>
+  function ecrirePrenom(){
+  const text = "ABIGAIL💖";
+  let i = 0;
+  const target = document.getElementById("typewriter");
+  target.innerHTML = "";
+
+  const typing = setInterval(() => {
+    target.innerHTML += text.charAt(i);
+    i++;
+    if (i === text.length) clearInterval(typing);
+  }, 120);
+}
+function explosion(){
+  for(let i=0;i<80;i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["💖","❤️","💘","💝"][Math.floor(Math.random()*4)];
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*20 + 15) + "px";
+    heart.style.animationDuration = "2s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),2000);
+  }
+
+  document.getElementById("finalMessage").innerHTML =
+    "🥹💖 Merci d’être ma Valentine. Mon cœur est à toi.";
+}
+
+</script>
+
+
+</body>
+</html>
